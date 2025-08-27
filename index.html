@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECOWATT — Ingeniería ambiental aplicada</title>
+<meta content="ECOWATT: ingeniería ambiental sólida y eficiente aplicada al tratamiento de aguas, efluentes y aire. Presencia en Argentina, Uruguay, Paraguay y Bolivia." name="description"/>
+<style>
+  :root{
+    --blue:#001489;
+    --green:#009A44;
+    --dark:#0f172a;
+    --text:#1b2533;
+    --white:#ffffff;
+    --radius:14px;
+    --gutter:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Bricolage Grotesque',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #e5e7eb}
+  .nav{display:flex;align-items:center;padding:10px 0;gap:16px}
+  .brand{display:flex;align-items:center}
+  .brand img{height:42px;width:auto;display:block}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .nav-right nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+  .nav-right nav a{font-weight:600;color:var(--dark)}
+  .btn{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-weight:700;border:2px solid var(--blue);background:transparent;color:var(--blue);white-space:nowrap}
+  .btn.alt{background:transparent;color:var(--blue)}
+
+  /* === Dropdown Descargas === */
+  .dropdown{position:relative}
+  .dropdown-toggle[aria-expanded="true"]{outline:2px solid var(--blue);outline-offset:2px}
+  .dropdown-menu{
+    position:absolute;right:0;top:calc(100% + 8px);
+    min-width:260px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;
+    box-shadow:0 10px 30px rgba(16,24,40,.12);padding:8px;display:none;
+  }
+  .dropdown[aria-expanded="true"] .dropdown-menu{display:block}
+  .dropdown-menu a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;color:var(--dark);gap:12px}
+  .dropdown-menu a:hover{background:#f3f4f6;text-decoration:none}
+  .dropdown-menu small{opacity:.75}
+
+  /* ===== Bandas ===== */
+  section.band-blue{background:var(--blue);color:#fff;padding:56px 0}
+  section.band-green{background:var(--green);color:#fff;padding:56px 0}
+  section.band-white{background:#fff;color:var(--text);padding:56px 0}
+  h3.section-title{font-size:28px;margin:0 0 10px}
+  p.lead{opacity:.9;margin:0 0 22px}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;min-height:62vh;overflow:hidden}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+  .hero-overlay{position:relative;min-height:inherit;display:flex;align-items:center;justify-content:flex-start;padding:36px 0}
+  .hero .hero-overlay>.container{width:100%;display:flex;justify-content:flex-start;align-items:center}
+  .hero-inner{max-width:720px;background:rgba(245,247,250,.88);border:1px solid rgba(0,0,0,.06);border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(16,24,40,.18);backdrop-filter:blur(2px);color:#0b2b4a;margin-left:0;margin-right:auto}
+  .hero h2{font-size:clamp(26px,4.2vw,40px);margin:0 0 10px;line-height:1.15;font-weight:700}
+  .hero p{font-size:16px;margin:0 0 18px;color:#3d4a5a}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  section{position:relative;z-index:0}
+
+  /* ===== Grids y tarjetas ===== */
+  .grid{display:grid;gap:18px}
+  @media(min-width:720px){.grid.cols-2{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-4{grid-template-columns:repeat(4,1fr)}}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);padding:18px;color:var(--text)}
+  .card h4{margin:0 0 8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:12px}
+  .chip img{height:36px;width:auto;display:inline-block}
+
+  /* ===== Step badge ===== */
+  .step-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:10px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+  /* ===== Logos partners ===== */
+  .partner-logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:30px}
+  .partner-logos a{display:inline-flex;align-items:center;justify-content:center}
+  .partner-logos img{height:auto;width:auto;object-fit:contain;max-height:42px}
+  .partner-logos img[alt*="Fuchs"]{max-height:60px}
+  .partner-logos img[alt*="Aqana"]{max-height:50px}
+  .partner-logos img[alt*="AirClean"]{max-height:50px}
+
+  /* ===== Galería ===== */
+  .gallery-main-wrap{width:70%;margin:0 auto;border-radius:12px;overflow:hidden;background:var(--blue);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+  .gallery-main{width:100%;height:100%;display:block;object-fit:contain;object-position:center center}
+  .filmstrip{width:70%;margin:14px auto 0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;background:#fff;border-radius:10px}
+  .filmstrip .thumb{flex:0 0 auto;height:76px;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:pointer;scroll-snap-align:start;background:#eee;border:2px solid transparent}
+  .filmstrip .thumb.active{border-color:#0B3A82}
+
+  /* ===== Footer ===== */
+  footer{background:var(--blue);color:#fff;padding:24px 0;margin-top:40px}
+  footer a{color:#eaf6ff}
+
+  /* ===== Colores Soluciones y tecnologías (solo CSS) ===== */
+  #soluciones .card h4:first-of-type{color:var(--blue)}
+  #soluciones .card h4:not(:first-of-type){color:var(--green)}
+
+  /* ===== Responsivo ===== */
+  @media(max-width:900px){ .nav-right nav ul{gap:18px} }
+  @media(max-width:720px){
+    .brand img{height:38px}
+    .nav{flex-wrap:wrap}
+    .nav-right{width:100%;justify-content:flex-end;gap:12px}
+    .nav-right nav ul{flex-wrap:wrap;justify-content:flex-end;gap:16px}
+    .hero{min-height:68vh}
+    .hero-overlay{padding:28px 0}
+    .hero-inner{max-width:640px;padding:18px;border-radius:18px}
+  }
+  @media(max-width:520px){
+    .hero{min-height:74vh}
+    .hero h2{font-size:clamp(22px,5.6vw,28px)}
+    .hero p{font-size:15px}
+    .btn{padding:7px 12px}
+  }
+  @media(max-width:380px){
+    .hero{min-height:82vh}
+    .hero h2{font-size:clamp(20px,6vw,24px)}
+    .hero-inner{padding:14px}
+    .hero-ctas{gap:8px}
+  }
+
+  .band-white .card h4{color:var(--blue)}
+  .band-white .card p strong{color:var(--green)}
+
+/* Descargas como link (mismo estilo que Soluciones/Quiénes/Contacto) */
+.nav-right .dropdown .dropdown-toggle{
+  background:transparent;border:0;padding:0;font-weight:600;color:var(--dark);
+}
+.nav-right .dropdown .dropdown-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Hero card ligeramente más angosta */
+.hero-inner{max-width:640px}
+
+/* Modales accesibles */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:100}
+.modal{background:#fff;border:1px solid #e5e7eb;border-radius:16px;max-width:720px;width:92vw;max-height:80vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(16,24,40,.24)}
+.modal header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px}
+.modal h3{margin:0;font-size:22px;color:var(--blue)}
+.modal .close{border:0;background:transparent;font-size:22px;cursor:pointer}
+.modal[aria-hidden="true"]{display:none}
+.modal[aria-hidden="false"]{display:block}
+.modal-overlay[aria-hidden="false"]{display:flex}
+.modal .icon{height:28px;width:auto;vertical-align:middle;margin-right:6px}
+
+/* Galería: limitar a 10cm (~378px) en desktop */
+@media(min-width:992px){
+  .gallery-main-wrap{max-width:378px;max-height:378px;aspect-ratio:auto}
+  .gallery-main{object-fit:contain}
+}
+/* En móviles: ocultar filmstrip y usar flechas */
+@media(max-width:576px){
+  .filmstrip{display:none}
+  .gallery-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .gallery-nav button{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:8px 12px;font-weight:700}
+}
+@media(min-width:577px){
+  .gallery-nav{display:none}
+}
+/* Reducir altura de la banda */
+#galeria .card{padding:16px}
+
+/* Contacto: dos columnas ≥768px; en móviles pila vertical (ya dado por grid cols-2) */
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<div class="brand">
+<a href="#inicio"><img alt="ECOWATT logo" src="assets/logos/ecowatt.png"/></a>
+</div>
+<div class="nav-right">
+<nav>
+<ul>
+<li><a href="#soluciones">Soluciones</a></li>
+<li><a href="#quienes">Quiénes somos</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+<div aria-expanded="false" class="dropdown">
+<button aria-controls="downloadsMenu" aria-expanded="false" aria-haspopup="true" class="btn dropdown-toggle" id="downloadsBtn" type="button">
+          Descargas
+        </button>
+<div aria-labelledby="downloadsBtn" class="dropdown-menu" id="downloadsMenu" role="menu">
+<a href="Ecowatt_general.pdf" role="menuitem"><span>Nuestros productos</span><small>Ecowatt_general.pdf</small></a>
+<a href="https://www.fuchswater.com/es/descarga/" role="menuitem"><span>Fuchs</span><small>fuchswater.com</small></a>
+<a href="2G_catalogo.pdf" role="menuitem"><span>2G</span><small>2G_catalogo.pdf</small></a>
+<a href="https://dagaequipment.com/es/c/productos-23" role="menuitem"><span>DAGA</span><small>dagaequipment.com</small></a>
+<a href="https://aircleansrl.com/wp-content/uploads/2024/03/AirClean_Brochure_Espanol.pdf" role="menuitem"><span>Airclean</span><small>aircleansrl.com</small></a>
+</div>
+</div><a class="btn" href="#contacto">Consultar</a>
+<!-- Descargas dropdown (accesible) -->
+
+</div>
+</div>
+</header>
+<section class="hero" id="inicio">
+<video autoplay="" loop="" muted="" playsinline="" poster="assets/img/hero/hero-ecowatt.jpg">
+<source src="assets/videos/hero.mp4" type="video/mp4"/>
+</video>
+<div class="hero-overlay">
+<div class="container">
+<div class="hero-inner">
+<h2>Ingeniería ambiental sólida y eficiente aplicada al tratamiento de aguas, efluentes y aire</h2>
+<p>Somos ECOWATT, una empresa de ingeniería interdisciplinaria que diseña y provee sistemas de tratamiento de aguas, efluentes y aire</p>
+<div class="hero-ctas">
+<a class="btn" href="#soluciones" style="background:var(--green);border-color:var(--green);color:#fff">Ver soluciones</a>
+<a class="btn" href="#quienes">Conocenos</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="band-blue" id="quienes">
+<div class="container">
+<h3 class="section-title">Quiénes somos</h3>
+<div class="grid cols-2">
+<div class="card">
+<p>Somos ECOWATT, un equipo interdisciplinario con formaciones en distintas áreas y una fuerte orientación hacia soluciones en ingeniería hidráulica, química, mecánica, civil, ambiental, eléctrica e instrumentación.</p>
+<p><strong>Nos distinguimos por:</strong></p>
+<ul>
+<li>Diseños a medida para cada necesidad, desde urbanizaciones hasta procesos industriales complejos.</li>
+<li>Eficiencia y confiabilidad en cada proyecto, minimizando mantenimiento y optimizando recursos.</li>
+<li>Respaldo internacional, con tecnología de empresas líderes en Europa y América.</li>
+<li>Orientación al cliente, acompañando desde la ingeniería conceptual hasta la implementación final.</li>
+</ul>
+<p style="letter-spacing:.35em;text-transform:uppercase;opacity:.9"><small></small></p>
+</div>
+<div class="card">
+<h4>¿Por qué ECOWATT?</h4>
+<div class="excerpt"><p>Ingeniería aplicada, tecnologías probadas y soporte local. Acompañamos de punta a punta: ingeniería conceptual, detalle, provisión, montaje y puesta en marcha.</p></div>
+<p><a class="btn" href="#contacto" style="background:var(--blue);border-color:var(--blue);color:#fff">Iniciar consulta técnica</a></p>
+</div>
+</div>
+</div>
+</section>
+<section class="band-white" id="proceso">
+<div class="container">
+<h3 class="section-title">Proceso de trabajo</h3>
+<p class="lead">Metodología ingenieril adaptable. Siempre buscamos <strong>reducir contaminantes en origen</strong> y <strong>optimizar procesos</strong> para minimizar inversiones y OPEX.</p>
+<div class="grid cols-4">
+<div class="card"><span class="step-badge">1</span><h4>Diagnóstico de situación</h4><div class="excerpt"><p>Relevamiento técnico de caudales, cargas, procesos y normativa. Oportunidades de mejora en origen.</p></div></div>
+<div class="card"><span class="step-badge">2</span><h4>Ingeniería de procesos</h4><div class="excerpt"><p>Balances de masa/energía, simulaciones, dimensionamiento y selección tecnológica óptima.</p></div></div>
+<div class="card"><span class="step-badge">3</span><h4>Implementación</h4><div class="excerpt"><p>Provisión de equipos, integración a plantas existentes o construcción de nuevas unidades y puesta en marcha.</p></div></div>
+<div class="card"><span class="step-badge">4</span><h4>Seguimiento y optimización</h4><div class="excerpt"><p>Capacitación, monitoreo y soporte para mantener eficiencia y adaptarse a nuevas exigencias.</p></div></div>
+</div>
+</div>
+</section>
+<section class="band-green" id="soluciones">
+<div class="container">
+<h3 class="section-title">Soluciones y tecnologías</h3>
+<p class="lead">Seleccioná un área para explorar tecnologías y casos de implementación.</p>
+<div class="grid cols-4">
+<div class="card"><span class="chip"><img alt="" src="assets/icons/gota-blue (2).svg"/> Aguas</span><h4>Tratamiento de Aguas</h4><div class="excerpt"><p>Para municipios e industrias: seleccionamos la mejor línea de proceso (convencional o avanzada) y la integramos con automatización, capacitación y O&amp;M asistido.</p></div><div class="more-content" style="display:none;margin-top:10px"><p>y procesos avanzados mediante membranas, intercambio iónico (incluida la electrodeionización) y otras tecnologías complementarias, según la calidad de fuente y los objetivos del cliente. Además, proveemos los equipos y unidades de proceso, con ingeniería, montaje y soporte local.</p><p>Diseñamos y ejecutamos sistemas de potabilización ajustados a calidad de fuente y norma objetivo.<br/>    Procesos aplicados (según caso): pretratamientos y cribado (finos/medios), coagulación–floculación, sedimentación de alta tasa con módulos lamelares de perfil chevron, DAF, filtración (lecho granular, disco, tambor, microtamiz) y membranas (MF/UF/RO), con desinfección final. Para calidades objetivo más exigentes incorporamos intercambio iónico/electrodeionización y procesos avanzados.</p><h4>Suministro de equipos y unidades</h4><div class="excerpt"><p>Integramos y proveemos: sistemas de cribado y manejo de residuos; floculadores y clarificadores (incl. módulos/paquetes lamelares de perfil chevron); rasquetas/puentes de lodos; unidades de filtración por disco y por tambor; filtros de arena (convencionales y de operación continua) y microfiltros; además de instrumentación y automatización asociada. Opcional paquetes modulares “plug &amp; play” cuando corresponde.</p></div><h4>Valor agregado</h4><ul>
+<li>Innovación y eficiencia técnica: selección entre líneas convencionales y avanzadas para lograr la calidad objetivo con alta confiabilidad operativa.</li>
+<li>Flexibilidad: soluciones compactas y paquetes preensamblados ideales para ampliaciones o nuevas plantas.</li>
+<li>Soporte integral: ingeniería de proceso, suministro, montaje, puesta en marcha, capacitación y O&amp;M asistido.</li>
+</ul></div><div class="btn-wrap"><button aria-expanded="false" class="btn alt saber-mas" data-modal-source="modal-aguas-original" data-modal-title="TRATAMIENTO DE AGUAS" type="button">saber más...</button></div></div>
+<div class="card"><span class="chip"><img alt="" src="assets/icons/cloaca-blue (2).svg"/> Efluentes urbanos e industriales</span><h4>Tratamiento de efluentes industriales y urbanos</h4><div class="excerpt"><p>Equipos y soluciones robustas y eficientes, para adecuar tus efluentes a los estándares de vuelco.</p></div><div class="more-content" style="display:none;margin-top:10px"><p>Cuando corresponde, integramos aprovechamiento energético mediante biogás y esquemas de minimización de descarga (incl. ZLD), asegurando cumplimiento normativo y eficiencia operativa.</p><h4><img alt="Ícono efluentes" src="assets/icons/cloaca-blue (2).svg" style="height:20px;width:auto;vertical-align:middle;margin-right:6px"/>Efluentes urbanos</h4><div class="excerpt"><p>Soluciones para municipios, desarrollos urbanísticos y corrientes domésticas en industrias.</p></div><p>Procesos aplicados: barros activados, MBR, MBBR, lechos percoladores, IFAS, UASB, lagunas anaeróbicas, terciarios y desinfección.</p><p>Reúso y polimento biológico: incorporación de filtración biológica de pulido (p. ej., BAC/biocarbón, percolación de polimento) y etapas de membranas cuando se requiere calidad para riego, servicios, recirculación u otros usos permitidos.</p><p>Integración de servicios y equipos: pretratamiento robusto (rejas/tamises, desarenado/desengrasado), aireación y mezcla de bajo mantenimiento, monitoreo y soporte técnico.</p><p>Enfoque: cumplimiento normativo, eficiencia operativa y reducción de CAPEX/OPEX.</p><h4><img alt="Ícono fábrica – Efluentes industriales" src="assets/icons/fabrica-blue (2).svg" style="height:36px;width:auto;display:inline-block"/> Efluentes industriales y generación de biogás</h4><div class="excerpt"><p>Tratamiento físico–químico y biológico para adecuación de vuelcos en múltiples rubros (alimentos y bebidas, agroindustria, químico/farmacéutico, petróleo y gas, entre otros).</p></div><h4><img alt="Ícono efluentes" src="assets/icons/cloaca-blue (2).svg" style="height:20px;width:auto;vertical-align:middle;margin-right:6px"/>Tecnologías clave</h4><ul>
+<li>Anaeróbicas de alta tasa para conversión de carga orgánica en biogás.</li>
+<li>Etapas aeróbicas (MBBR, barros activados, IFAS) para remoción de DBO/DQO y nitrificación–desnitrificación.</li>
+<li>Polimento y reúso: filtración biológica de pulido, carbón activado/biocarbón, terciarios avanzados y membranas (UF/RO) orientados a reúso o ZLD, según objetivo del cliente.</li>
+</ul><p>Servicios profesionales: ingeniería de proceso, pilotos y pruebas de tratabilidad, laboratorio, auditorías de performance, operación y mantenimiento asistido.</p></div><div class="btn-wrap"><button aria-expanded="false" class="btn alt saber-mas" data-modal-source="modal-eflu-original" data-modal-title="TRATAMIENTO DE EFLUENTES" type="button">saber más...</button></div></div>
+<div class="card"><span class="chip"><img alt="" src="assets/icons/aire-blue (2).svg"/> Aire y gases</span><h4>Tratamiento de aire y gases</h4><div class="excerpt"><p>Soluciones llave en mano para depuración de aire y control de olores en entornos urbanos e industriales. También depuración de biogás (H₂S y siloxanos).</p></div><div class="more-content" style="display:none;margin-top:10px"><ul>
+<li>Tecnologías: biofiltración y biotrickling, lavadores (scrubbers), adsorción con carbón activado, captación/abatimiento de polvos, ventilación industrial e insonorización.</li>
+<li>Servicios: ingeniería, consultoría, diseño, fabricación e instalación llave en mano; integración de pretratamiento de biogás para maximizar la eficiencia de valorización energética.</li>
+</ul></div><div class="btn-wrap"><button aria-expanded="false" class="btn alt saber-mas" data-modal-source="modal-aire-original" data-modal-title='&lt;img class="icon" src="assets/icons/aire-blue (2).svg" alt=""&gt;TRATAMIENTO DE AIRE Y GASES' type="button">saber más...</button></div></div>
+<div class="card"><span class="chip"><img alt="" src="assets/icons/agitador-blue (2).svg"/> Equipamiento</span><h4>Tecnologías</h4><div class="excerpt"><p>Equipos y repuestos con ingeniería y soporte local para tratamiento de agua, efluentes y aire: robustez y eficiencia que se notan en la operación.</p></div><div class="more-content" style="display:none;margin-top:10px"><ul>
+<li>Pretratamiento y separación sólido–líquido: rejas/tamises, tambores, desarenadores/desengrasadores, transporte y compactación.</li>
+<li>Clarificación/Decantación: módulos lamelares (seditubos) de perfil chevron y componentes para decantadores/clarificadores.</li>
+<li>Procesos biológicos (reactores y lagunas): aireación y mezcla de alta eficiencia y bajo mantenimiento (selección según matriz y carga).</li>
+<li>Aire y gases: biofiltros, biotrickling, scrubbers, adsorción con carbón activado, ventilación e insonorización.</li>
+<li>Servicios asociados: ingeniería, suministro, instalación, pilotos, laboratorio, auditorías y asistencia tecnológica; operación y mantenimiento según necesidad. Nota: los detalles de filtración biológica de agua y reúso se desarrollan en la sección Efluentes.</li>
+</ul></div><div class="btn-wrap"><button aria-expanded="false" class="btn alt saber-mas" data-modal-source="modal-tec-original" data-modal-title='&lt;img class="icon" src="assets/icons/agitador-blue (2).svg" alt=""&gt;Tecnologías robustas, confiables y eficientes' type="button">saber más...</button></div></div>
+</div>
+</div>
+</section>
+<section class="band-white" id="partners">
+<div class="container">
+<h3 class="section-title">Partners internacionales</h3>
+<p class="lead">Alianzas estratégicas con empresas líderes.</p>
+<div class="partner-logos">
+<a href="https://www.fuchswater.com" rel="noopener" target="_blank"><img alt="Fuchs" src="assets/logos/partners/fuchs.png"/></a>
+<a href="https://www.2gservicos.com" rel="noopener" target="_blank"><img alt="2G Ingeniería y Servicios" src="assets/logos/partners/2g.png"/></a>
+<a href="https://aqana.com" rel="noopener" target="_blank"><img alt="Aqana" src="assets/logos/partners/aqana.png"/></a>
+<a href="https://dagaequipment.com" rel="noopener" target="_blank"><img alt="DAGA" src="assets/logos/partners/daga.png"/></a>
+<a href="https://aircleansrl.com" rel="noopener" target="_blank"><img alt="AirClean" src="assets/logos/partners/airclean.png"/></a>
+</div>
+</div>
+</section>
+<section class="band-blue" id="galeria">
+<div class="container">
+<h3 class="section-title">Galería</h3>
+<div class="card" style="background:#0a1f8f14;border:none;padding:20px">
+<div class="gallery-main-wrap">
+<img alt="Galería" class="gallery-main" id="gallery-main" src="assets/gallery/group1/img1.jpg">
+</img></div>
+<div aria-label="Miniaturas de galería (scroll horizontal)" class="filmstrip" tabindex="0">
+<img alt="g1-1" class="thumb" data-full="assets/gallery/group1/img1.jpg" src="assets/gallery/group1/img1.jpg">
+<img alt="g1-2" class="thumb" data-full="assets/gallery/group1/img2.jpg" src="assets/gallery/group1/img2.jpg">
+<img alt="g1-3" class="thumb" data-full="assets/gallery/group1/img3.jpg" src="assets/gallery/group1/img3.jpg">
+<img alt="g1-4" class="thumb" data-full="assets/gallery/group1/img4.jpg" src="assets/gallery/group1/img4.jpg">
+<img alt="g1-5" class="thumb" data-full="assets/gallery/group1/img5.jpg" src="assets/gallery/group1/img5.jpg">
+<img alt="g1-6" class="thumb" data-full="assets/gallery/group1/img6.jpg" src="assets/gallery/group1/img6.jpg">
+<img alt="g2-1" class="thumb" data-full="assets/gallery/group2/img1.jpg" src="assets/gallery/group2/img1.jpg">
+<img alt="g2-2" class="thumb" data-full="assets/gallery/group2/img2.jpg" src="assets/gallery/group2/img2.jpg">
+<img alt="g2-3" class="thumb" data-full="assets/gallery/group2/img3.jpg" src="assets/gallery/group2/img3.jpg">
+<img alt="g2-4" class="thumb" data-full="assets/gallery/group2/img4.jpg" src="assets/gallery/group2/img4.jpg">
+<img alt="g2-5" class="thumb" data-full="assets/gallery/group2/img5.jpg" src="assets/gallery/group2/img5.jpg"/>
+<img alt="g2-6" class="thumb" data-full="assets/gallery/group2/img6.jpg" src="assets/gallery/group2/img6.jpg"/>
+<img alt="g3-1" class="thumb" data-full="assets/gallery/group3/img1.jpg" src="assets/gallery/group3/img1.jpg"/>
+<img alt="g3-2" class="thumb" data-full="assets/gallery/group3/img2.jpg" src="assets/gallery/group3/img2.jpg"/>
+<img alt="g3-3" class="thumb" data-full="assets/gallery/group3/img3.jpg" src="assets/gallery/group3/img3.jpg"/>
+<img alt="g3-4" class="thumb" data-full="assets/gallery/group3/img4.jpg" src="assets/gallery/group3/img4.jpg"/>
+<img alt="g3-5" class="thumb" data-full="assets/gallery/group3/img5.jpg" src="assets/gallery/group3/img5.jpg"/>
+<img alt="g3-6" class="thumb" data-full="assets/gallery/group3/img6.jpg" src="assets/gallery/group3/img6.jpg"/>
+</img></img></img></img></img></img></img></img></img></img></div>
+<div class="gallery-nav"><button aria-label="Anterior" type="button">‹</button><button aria-label="Siguiente" type="button">›</button></div></div>
+</div>
+</section>
+<section class="band-white" id="contacto">
+<div class="container">
+<h3 class="section-title">Contacto</h3>
+<p class="lead">Contanos sobre tu proyecto: caudal, tipo de efluente, objetivo de calidad, plazos y ubicación.</p>
+<div class="grid cols-2">
+
+<form class="card" onsubmit="event.preventDefault(); alert('Gracias. Te responderemos a la brevedad.');">
+<label>Nombre y empresa<br/><input required="" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px" type="text"/></label><br/><br/>
+<label>Email<br/><input required="" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px" type="email"/></label><br/><br/>
+<label>Mensaje<br/><textarea required="" rows="6" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px"></textarea></label><br/><br/>
+<button class="btn" style="background:var(--green);border-color:var(--green);color:#fff" type="submit">Enviar consulta</button>
+</form>
+<div class="card">
+<h4>Datos de contacto</h4>
+<div class="excerpt"><p>Dirección: Av. Hipólito Yrigoyen 986, CABA</p></div>
+<p>Teléfonos: +54 911 6047 0663 | +54 9 387 217 8227</p>
+<p>Email: <a href="mailto:ingenieria@ecowatt.com.ar">ingenieria@ecowatt.com.ar</a></p>
+<p>Operamos en Argentina, Uruguay, Paraguay y Bolivia.</p>
+<p><small>© ECOWATT. Todos los derechos reservados.</small></p>
+</div>
+</div>
+</div>
+</section>
+<footer><div class="container"><p>ECOWATT - Ingeniería ambiental aplicada</p></div></footer>
+<script>
+  // Toggle "Leer más…" (sólo para .leer-mas)
+  document.addEventListener('click', function(e){
+    const btn = e.target.closest('.leer-mas');
+    if(!btn) return;
+    const card = btn.closest('.card');
+    const more = card.querySelector('.more-content');
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    if(more){ more.style.display = expanded ? 'none' : 'block'; }
+    card.classList.toggle('expanded', !expanded);
+    btn.textContent = expanded ? 'Leer más…' : 'Leer menos';
+  });
+
+  // Galería: click en miniatura => imagen principal
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.matches('.filmstrip .thumb')){
+      var main = document.getElementById('gallery-main');
+      if(main) main.src = e.target.getAttribute('data-full');
+      document.querySelectorAll('.filmstrip .thumb').forEach(function(im){ im.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  // Dropdown "Descargas" accesible (click, Esc, click afuera)
+  (function(){
+    const dd = document.querySelector('.dropdown');
+    if(!dd) return;
+    const btn = dd.querySelector('.dropdown-toggle');
+    const menu = dd.querySelector('.dropdown-menu');
+
+    function closeMenu(){
+      dd.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-expanded','false');
+    }
+    function openMenu(){
+      dd.setAttribute('aria-expanded','true');
+      btn.setAttribute('aria-expanded','true');
+    }
+
+    btn.addEventListener('click', function(){
+      const expanded = dd.getAttribute('aria-expanded') === 'true';
+      expanded ? closeMenu() : openMenu();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target)) closeMenu();
+    });
+  })();
+
+  // Asegurar que el hero no invada la banda siguiente ajustando min-height según contenido
+  (function(){
+    const hero = document.querySelector('.hero');
+    const overlay = document.querySelector('.hero-overlay');
+    function adjustHero(){
+      if(!hero || !overlay) return;
+      const contentHeight = overlay.getBoundingClientRect().height;
+      const min = Math.max(window.innerHeight*0.62, contentHeight + 32); // 32px colchón
+      hero.style.minHeight = Math.ceil(min) + 'px';
+    }
+    window.addEventListener('load', adjustHero);
+    window.addEventListener('resize', adjustHero);
+  })();
+
+/* MODAL LOGIC */
+(function(){
+  const overlay = document.getElementById('modalOverlay');
+  const modal = document.getElementById('modal');
+  const titleEl = document.getElementById('modalTitle');
+  const bodyEl = document.getElementById('modalBody');
+  let lastFocused = null;
+
+  function openModal(titleHTML, bodyHTML){
+    lastFocused = document.activeElement;
+    titleEl.innerHTML = titleHTML;
+    bodyEl.innerHTML = bodyHTML;
+    overlay.setAttribute('aria-hidden','false');
+    modal.setAttribute('aria-hidden','false');
+    // focus trap
+    const focusables = modal.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+    const first = focusables[0] || modal;
+    const last = focusables[focusables.length-1] || modal;
+    function trap(e){
+      if(e.key === 'Tab'){
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }else if(e.key === 'Escape'){ closeModal(); }
+    }
+    modal.addEventListener('keydown', trap);
+    first.focus();
+    overlay.onclick = (e)=>{ if(e.target === overlay) closeModal(); };
+    modal.querySelector('.close').onclick = closeModal;
+    window.__trap = trap;
+  }
+  function closeModal(){
+    overlay.setAttribute('aria-hidden','true');
+    modal.setAttribute('aria-hidden','true');
+    modal.removeEventListener('keydown', window.__trap || (()=>{}));
+    if(lastFocused && typeof lastFocused.focus === 'function'){ lastFocused.focus(); }
+  }
+  window.__openModal = openModal;
+  window.__closeModal = closeModal;
+})();
+
+// Abrir modales desde botones .saber-mas
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('.saber-mas');
+  if(!btn) return;
+  e.preventDefault();
+  const tplId = btn.getAttribute('data-modal-source');
+  const title = btn.getAttribute('data-modal-title') || btn.textContent;
+  let bodyHTML = '';
+  if(tplId){
+    const tpl = document.getElementById(tplId);
+    if(tpl){ bodyHTML = tpl.innerHTML; }
+  }else{
+    // fallback: usar contenido de la tarjeta
+    const card = btn.closest('.card');
+    bodyHTML = card ? card.innerHTML : '';
+  }
+  window.__openModal(title, bodyHTML);
+});
+
+// Galería: navegación con flechas en móviles
+(function(){
+  const thumbs = Array.from(document.querySelectorAll('.filmstrip .thumb'));
+  const main = document.getElementById('gallery-main');
+  let idx = 0;
+  function show(i){
+    if(thumbs.length===0) return;
+    idx = (i + thumbs.length) % thumbs.length;
+    const th = thumbs[idx];
+    main.src = th.getAttribute('data-full');
+    thumbs.forEach(t=>t.classList.remove('active'));
+    th.classList.add('active');
+  }
+  show(0);
+  const nav = document.querySelector('.gallery-nav');
+  if(nav){
+    const [prev,next] = nav.querySelectorAll('button');
+    prev.onclick = ()=>show(idx-1);
+    next.onclick = ()=>show(idx+1);
+  }
+})();
+</script>
+<div id="modal-root"><div aria-hidden="true" class="modal-overlay" id="modalOverlay"><div aria-hidden="true" aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog" tabindex="-1"><header><h3 id="modalTitle"></h3><button aria-label="Cerrar (Esc)" class="close" type="button">×</button></header><div id="modalBody"></div></div></div></div><template id="modal-aguas-original">&lt;div class="excerpt"&gt;&lt;p&gt;Potabilización y acondicionamiento de agua para uso urbano e industrial. Implementamos sistemas de tratamiento convencional cribado, coagulación, floculación, sedimentación y filtración&lt;span class="more-inline"&gt; y procesos avanzados mediante membranas, intercambio iónico (incluida la electrodeionización) y otras tecnologías complementarias, según la calidad de fuente y los objetivos del cliente.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class="more-content" style="display:none;margin-top:10px"&gt;&lt;p&gt;y procesos avanzados mediante membranas, intercambio iónico (incluida la electrodeionización) y otras tecnologías complementarias, según la calidad de fuente y los objetivos del cliente. Además, proveemos los equipos y unidades de proceso, con ingeniería, montaje y soporte local.&lt;/p&gt;&lt;p&gt;Diseñamos y ejecutamos sistemas de potabilización ajustados a calidad de fuente y norma objetivo.&lt;br/&gt;    Procesos aplicados (según caso): pretratamientos y cribado (finos/medios), coagulación–floculación, sedimentación de alta tasa con módulos lamelares de perfil chevron, DAF, filtración (lecho granular, disco, tambor, microtamiz) y membranas (MF/UF/RO), con desinfección final. Para calidades objetivo más exigentes incorporamos intercambio iónico/electrodeionización y procesos avanzados.&lt;/p&gt;&lt;h4&gt;Suministro de equipos y unidades&lt;/h4&gt;&lt;div class="excerpt"&gt;&lt;p&gt;Integramos y proveemos: sistemas de cribado y manejo de residuos; floculadores y clarificadores (incl. módulos/paquetes lamelares de perfil chevron); rasquetas/puentes de lodos; unidades de filtración por disco y por tambor; filtros de arena (convencionales y de operación continua) y microfiltros; además de instrumentación y automatización asociada. Opcional paquetes modulares “plug &amp;amp; play” cuando corresponde.&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;Valor agregado&lt;/h4&gt;&lt;ul&gt;
+&lt;li&gt;Innovación y eficiencia técnica: selección entre líneas convencionales y avanzadas para lograr la calidad objetivo con alta confiabilidad operativa.&lt;/li&gt;
+&lt;li&gt;Flexibilidad: soluciones compactas y paquetes preensamblados ideales para ampliaciones o nuevas plantas.&lt;/li&gt;
+&lt;li&gt;Soporte integral: ingeniería de proceso, suministro, montaje, puesta en marcha, capacitación y O&amp;amp;M asistido.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;</template><template id="modal-eflu-original">&lt;div class="excerpt"&gt;&lt;p&gt;Soluciones integrales para efluentes municipales/domésticos e industriales, combinando trenes de pretratamiento, procesos biológicos (aeróbicos y anaeróbicos), polimento con filtración biológica, tratamientos terciarios y opciones de reúso del agua tratada.&lt;/p&gt;&lt;/div&gt;&lt;div class="more-content" style="display:none;margin-top:10px"&gt;&lt;p&gt;Cuando corresponde, integramos aprovechamiento energético mediante biogás y esquemas de minimización de descarga (incl. ZLD), asegurando cumplimiento normativo y eficiencia operativa.&lt;/p&gt;&lt;h4&gt;Efluentes urbanos&lt;/h4&gt;&lt;div class="excerpt"&gt;&lt;p&gt;Soluciones para municipios, desarrollos urbanísticos y corrientes domésticas en industrias.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Procesos aplicados: barros activados, MBR, MBBR, lechos percoladores, IFAS, UASB, lagunas anaeróbicas, terciarios y desinfección.&lt;/p&gt;&lt;p&gt;Reúso y polimento biológico: incorporación de filtración biológica de pulido (p. ej., BAC/biocarbón, percolación de polimento) y etapas de membranas cuando se requiere calidad para riego, servicios, recirculación u otros usos permitidos.&lt;/p&gt;&lt;p&gt;Integración de servicios y equipos: pretratamiento robusto (rejas/tamises, desarenado/desengrasado), aireación y mezcla de bajo mantenimiento, monitoreo y soporte técnico.&lt;/p&gt;&lt;p&gt;Enfoque: cumplimiento normativo, eficiencia operativa y reducción de CAPEX/OPEX.&lt;/p&gt;&lt;h4&gt;&lt;img alt="Ícono fábrica – Efluentes industriales" src="assets/icons/fabrica-blue (2).svg" style="height:36px;width:auto;display:inline-block"/&gt; Efluentes industriales y generación de biogás&lt;/h4&gt;&lt;div class="excerpt"&gt;&lt;p&gt;Tratamiento físico–químico y biológico para adecuación de vuelcos en múltiples rubros (alimentos y bebidas, agroindustria, químico/farmacéutico, petróleo y gas, entre otros).&lt;/p&gt;&lt;/div&gt;&lt;h4&gt;Tecnologías clave&lt;/h4&gt;&lt;ul&gt;
+&lt;li&gt;Anaeróbicas de alta tasa para conversión de carga orgánica en biogás.&lt;/li&gt;
+&lt;li&gt;Etapas aeróbicas (MBBR, barros activados, IFAS) para remoción de DBO/DQO y nitrificación–desnitrificación.&lt;/li&gt;
+&lt;li&gt;Polimento y reúso: filtración biológica de pulido, carbón activado/biocarbón, terciarios avanzados y membranas (UF/RO) orientados a reúso o ZLD, según objetivo del cliente.&lt;/li&gt;
+&lt;/ul&gt;&lt;p&gt;Servicios profesionales: ingeniería de proceso, pilotos y pruebas de tratabilidad, laboratorio, auditorías de performance, operación y mantenimiento asistido.&lt;/p&gt;&lt;/div&gt;</template><template id="modal-aire-original">&lt;div class="excerpt"&gt;&lt;p&gt;Depuración de aire y control de emisiones/olores para aplicaciones urbanas e industriales, incluyendo soluciones biológicas y fisicoquímicas, además de limpieza de biogás (abatimiento de H₂S y siloxanos).&lt;/p&gt;&lt;/div&gt;&lt;div class="more-content" style="display:none;margin-top:10px"&gt;&lt;ul&gt;
+&lt;li&gt;Tecnologías: biofiltración y biotrickling, lavadores (scrubbers), adsorción con carbón activado, captación/abatimiento de polvos, ventilación industrial e insonorización.&lt;/li&gt;
+&lt;li&gt;Servicios: ingeniería, consultoría, diseño, fabricación e instalación llave en mano; integración de pretratamiento de biogás para maximizar la eficiencia de valorización energética.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;</template><template id="modal-tec-original">&lt;div class="excerpt"&gt;&lt;p&gt;Provisión de equipos, repuestos e insumos para pretratamiento, clarificación/decantación, procesos biológicos (aireación y mezcla) y control de emisiones, con ingeniería y soporte local.&lt;/p&gt;&lt;/div&gt;&lt;div class="more-content" style="display:none;margin-top:10px"&gt;&lt;ul&gt;
+&lt;li&gt;Pretratamiento y separación sólido–líquido: rejas/tamises, tambores, desarenadores/desengrasadores, transporte y compactación.&lt;/li&gt;
+&lt;li&gt;Clarificación/Decantación: módulos lamelares (seditubos) de perfil chevron y componentes para decantadores/clarificadores.&lt;/li&gt;
+&lt;li&gt;Procesos biológicos (reactores y lagunas): aireación y mezcla de alta eficiencia y bajo mantenimiento (selección según matriz y carga).&lt;/li&gt;
+&lt;li&gt;Aire y gases: biofiltros, biotrickling, scrubbers, adsorción con carbón activado, ventilación e insonorización.&lt;/li&gt;
+&lt;li&gt;Servicios asociados: ingeniería, suministro, instalación, pilotos, laboratorio, auditorías y asistencia tecnológica; operación y mantenimiento según necesidad. Nota: los detalles de filtración biológica de agua y reúso se desarrollan en la sección Efluentes.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;</template></body>
+</html>
